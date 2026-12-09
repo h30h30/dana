@@ -1,23 +1,29 @@
 # Dana Research Memo: Jupiter (JUP) on Solana
 
 > **As of:** `2026-12-09T11:55:21+00:00` | **Mint:** `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | **Arms Active:** `7/7` | **Risk:** `25/100 (LOW)` | **Execution Guard:** `ALLOW`  
-> **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (28/28 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
+> **Writer:** `deterministic-fallback` | **Grounding Audit:** `DETERMINISTIC GROUNDED TEMPLATE (100% code-generated)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
 > **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
 
 ## Bottom line
-Jupiter (JUP) trades at a spot price of $0.197586 [F01] with a fully diluted valuation of $1.36B [F02] and a verified market cap of $655.86M [F03]. The asset carries an overall risk score of twenty-five [RISK] out of one hundred with a low risk level [RISK], and an execution guard status set to allow [RISK]. On-chain mint authority [F25] and freeze authority [F26] are revoked, pointing to robust technical controls, though heavy holder concentration warrants caution.
+**Jupiter (JUP)** on Solana currently trades at $0.197586 [F01] with $2.03M [F04] in 24h DEX volume across $2.44M [F10] of top-pool liquidity. Dana's deterministic risk engine scores this token **25/100 (LOW) [RISK]** (Execution Guard: **ALLOW**) with 7/7 data arms active. Top 10 untagged wallets hold 64.70% [F17] of supply.
 
 ## Market, Liquidity & Holder Analysis
-The token exhibits twenty-four-hour DEX volume of $2.03M [F04] against a combined top five pools liquidity of $2.44M [F10], resulting in a volume-to-liquidity ratio of 0.83x [F15]. Single-sided token reserves across pools stand at $3.27M [F05]. The primary pool on Meteora accounts for $1.38M [F11] in liquidity with an age of 995.4 days [F14], a twenty-four-hour price change of -2.70% [F12], and a buy transaction share of 41.0% [F13] spanning two hundred sixty-seven buys and three hundred eighty-four sells [F13]. Over a thirty-day window, JUP reached a high of $0.274930 [F18] and a low of $0.169370 [F19], creating a drawdown of -28.13% [F20] and a peak-to-median daily volume lumpiness ratio of 2.98x [F21]. Total on-chain holders equal 824,764 [F08]. However, the top ten holders control a combined share of 64.70% [F09], triggering the critical holder concentration rule [RISK] because untagged top wallets own more than fifty percent of supply [RISK].
+- **Market:** Spot price (USD): **$0.197586** [F01]; Fully diluted valuation (FDV): **$1.36B** [F02]; Verified market cap (USD): **$655.86M** [F03]; 24h DEX volume (USD): **$2.03M** [F04]; Single-sided token reserve across pools: **$3.27M** [F05].
+- **Liquidity & Pools:** Top 5 pools combined liquidity: **$2.44M** [F10]; Primary pool liquidity (meteora): **$1.38M** [F11]; Primary pool 24h price change: **-2.70%** [F12]; Primary pool 24h buy transaction share: **41.0% (267 buys / 384 sells)** [F13]; Primary pool age: **995.4 days** [F14]; 24h Volume / Top-5 Liquidity ratio: **0.83x** [F15].
+- **Holders:** Top 10 holders combined share: **64.70%** [F16]; Top 10 untagged wallets share (excluding 0 labeled CEX/LP/vault wallets): **64.70%** [F17].
+- **30-Day Price & Volume Behavior:** 30-day high price: **$0.274930** [F18]; 30-day low price: **$0.169370** [F19]; Drawdown from 30-day high: **-28.13%** [F20]; Peak-to-median daily volume ratio (lumpiness): **2.98x** [F21].
+- **Solana On-Chain Security & Jupiter Quote:** On-chain token program standard: **SPL Token** [F24]; On-chain mintAuthority status: **Revoked (null)** [F25]; On-chain freezeAuthority status: **Revoked (null)** [F26]; Jupiter executable price for $1,000 USDC buy (jupiterz): **$0.197176** [F27]; Jupiter quote vs CoinGecko spot price gap: **-0.21%** [F28]; Jupiter reported price impact ($1,000 buy): **-0.0002%** [F29].
 
 ## Context & Recent Signals
-The project maintains a GeckoTerminal score of 89.6 [F06] out of one hundred with verified metadata [F07]. Executable Jupiter pricing for a one thousand USDC buy sits at $0.197176 [F27], showing a tight price gap of -0.21% [F28] and -0.0002% [F29] price impact relative to spot. Recent ecosystem developments include five matched AI insights [F22] and five news articles [F23]. Key updates include Jupiter Vaults adding a Re7-curated USDC strategy backed by card receivables [I01], Jupiter leading Solana spot DEXs with billions in weekly volume [I02], native SOL staking arriving on the Jupiter Mobile app [I03], the platform capturing a 74% weekly volume share [I04], and a new bridge connecting TON and Solana [I05].
+- **CoinGecko AI Insight [I01]:** Jupiter Vaults Adds Re7-Curated USDC Strategy Backed by Card Receivables — Jupiter Vaults integrated a new Re7-curated USDC strategy. This strategy is backed by card receivables, potentially increasing stablecoin utility and bridging DeFi with traditional finance.
+- **CoinGecko AI Insight [I02]:** Jupiter Leads Solana DEXs in Spot Volume with Billions in Weekly Trades — Jupiter recorded $2.68 billion in spot DEX volume and $3.09 billion in perp DEX volume from Nov. 30 to Dec. 6, becoming the top Solana spot DEX.
+- **CoinGecko AI Insight [I03]:** Jupiter Mobile App Introduces Native SOL Staking — Jupiter Mobile app has integrated native SOL staking, now accessible in its 'Earn' tab. Users can utilize this feature to stake and earn on their Solana (SOL) holdings.
+- **News [N01] (Crypto Briefing):** Jupiter Vaults adds Re7-curated USDC strategy backed by card receivables
+- **News [N02] (SolanaFloor):** Solana Perps Faced $306M in Weekly Liquidations as Lending Withdrawals Accelerate During Market Crash
+- **News [N03] (Crypto Briefing):** Jupiter regains Solana aggregator dominance with 74% weekly volume share
 
 ## Risks and Unknowns
-The primary evaluated risk is holder concentration, with the top ten untagged holders owning 64.70% [F17] of supply, adding twenty-five points [RISK] to the risk score [RISK]. Other rules passed successfully, including liquidity depth of $2,440,918 [RISK], a primary pool age of 23,888.7 hours [RISK], a normal volume-to-liquidity ratio of 0.83x [RISK], a GeckoTerminal score of 89.6 [RISK], revoked mint and freeze authorities [RISK], and an aligned Jupiter price gap of -0.21% [RISK]. Unknowns and coverage gaps logged: the top-holders beta endpoint returned zero labeled CEX, liquidity pool, or vault tags among the top ten wallets, meaning the untagged share equals the total top-10 share and may include unlabeled protocol or exchange custody wallets.
-
-### Logged Unknowns & Coverage Boundaries (System Audit)
 - Top-holders beta endpoint returned 0 labeled CEX/LP/vault tags among top 10 wallets; untagged share equals total top-10 share and may include unlabeled protocol or exchange custody wallets.
 
 ## 1. Verified Snapshot (Code-Rendered)
@@ -81,11 +87,14 @@ Ruleset version: `2.0` (defined transparently in `config/risk_rules.yaml`, zero 
 
 ## 4. Agent Execution & Verifier Trace
 
-- Draft 1 generated by gemini:gemini-3.5-flash-lite.
-- Verifier FAILED attempt 1 (1 issue(s)):
--   -> MISSING_SECTIONS: Draft is missing required section heading(s): ## risks and unknowns.
-- Repair warning: gemini:gemini-3.6-flash -> The read operation timed out
-- Repair SUCCEEDED via gemini:gemini-3.5-flash-lite (28/28 numbers grounded).
+- Provider warning: gemini:gemini-3.5-flash-lite -> Server error '503 Service Unavailable' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+- Provider warning: gemini:gemini-3.6-flash -> Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+- Provider warning: gemini:gemini-3.8-flash -> The read operation timed out
+- Provider warning: groq:llama-3.3-70b-versatile -> HTTP 403: {"error":{"message":"Access denied. Please check your network settings."}}
+- Provider warning: groq:openai/gpt-oss-120b -> HTTP 403: {"error":{"message":"Access denied. Please check your network settings."}}
+- No LLM key active or all providers failed; using deterministic grounded renderer.
 
 ## Sources & Audit Footnotes
 
