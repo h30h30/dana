@@ -1,0 +1,13 @@
+﻿.git
+.venv
+__pycache__
+*.pyc
+.env
+cache.sqlite
+tasks.sqlite
+output/
+docs/
+assets/daily.jpg
+assets/watch.jpg
+assets/tasks.jpg
+assets/run.jpg

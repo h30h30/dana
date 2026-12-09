@@ -1,0 +1,19 @@
+﻿services:
+  - type: web
+    name: dana-telegram-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JUPITER_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: AUTO_SCOUT_MINUTES
+        value: "0"
