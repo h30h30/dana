@@ -1,0 +1,30 @@
+﻿<svg viewBox="0 0 140 140" width="96" height="96" aria-label="Dana 8-Arm Octopus Mascot" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="danaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14F195"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#9945FF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="70" cy="70" r="66" fill="#0B1120" stroke="url(#danaGrad)" stroke-width="3.5"/>
+  <!-- 8 tentacles -->
+  <path d="M34 86 C20 96, 16 108, 25 113" fill="none" stroke="#14F195" stroke-width="5" stroke-linecap="round"/>
+  <path d="M43 92 C32 104, 30 116, 39 120" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+  <path d="M53 96 C46 109, 46 120, 54 124" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 98 C62 111, 62 122, 67 126" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M76 98 C78 111, 78 122, 73 126" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round"/>
+  <path d="M87 96 C94 109, 94 120, 86 124" fill="none" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M97 92 C108 104, 110 116, 101 120" fill="none" stroke="#9945FF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M106 86 C120 96, 124 108, 115 113" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round"/>
+  <!-- Octopus head -->
+  <path d="M35 60 C35 28, 105 28, 105 60 C105 74, 96 80, 70 80 C44 80, 35 74, 35 60 Z" fill="url(#danaGrad)"/>
+  <!-- Eyes & smile -->
+  <circle cx="56" cy="54" r="6" fill="#0B1120"/>
+  <circle cx="84" cy="54" r="6" fill="#0B1120"/>
+  <circle cx="58" cy="52" r="2" fill="#FFFFFF"/>
+  <circle cx="86" cy="52" r="2" fill="#FFFFFF"/>
+  <path d="M63 64 Q70 69 77 64" fill="none" stroke="#0B1120" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- T-shirt with I ❤️ 🦎 -->
+  <path d="M40 74 L52 72 L70 76 L88 72 L100 74 L106 88 L96 92 L94 99 L46 99 L44 92 L34 88 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="70" y="90" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif" font-size="12" font-weight="700">I ❤️ 🦎</text>
+</svg>

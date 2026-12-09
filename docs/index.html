@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dana — Grounded Solana Due-Diligence Agent</title>
+  <style>
+    body { margin:0; font-family: Inter, system-ui, sans-serif; background:#0B1120; color:#E5E7EB; line-height:1.6; }
+    .wrap { max-width:940px; margin:0 auto; padding:48px 20px; }
+    .hero { background:linear-gradient(135deg, rgba(20,241,149,0.09), rgba(153,69,255,0.12)); border:1px solid #1F2937; border-radius:16px; padding:28px; margin-bottom:24px; }
+    h1 { margin:0 0 8px; font-size:1.9rem; }
+    p { color:#9CA3AF; margin:0 0 14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:16px; margin-top:20px; }
+    .card { background:#111827; border:1px solid #1F2937; border-radius:14px; padding:20px; text-decoration:none; color:#E5E7EB; display:block; }
+    .card:hover { border-color:#14F195; }
+    .badge { display:inline-block; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(20,241,149,0.15); color:#6EE7B7; margin-bottom:10px; }
+    .card h2 { margin:0 0 6px; font-size:1.15rem; }
+    .card p { font-size:0.88rem; margin:0; }
+    footer { margin-top:36px; text-align:center; font-size:0.82rem; color:#9CA3AF; }
+    footer a { color:#14F195; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>🐙 Dana — Grounded Solana Due-Diligence Agent</h1>
+      <p>An autonomous Solana research and pre-trade guard agent. Dana gathers data across independent CoinGecko Pro Onchain API, Solana Mainnet RPC, and live Jupiter quote arms, runs deterministic rule-based risk scoring, verifies every numeric claim against its raw JSON ledger, and renders interactive SVG charts.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="./report_sol.html">
+        <span class="badge">DUAL COVERAGE · NATIVE SOL + WSOL</span>
+        <h2>Solana (SOL / WSOL) Memo →</h2>
+        <p>Combines Native SOL L1 market &amp; supply metrics with WSOL DEX liquidity, 30-day SVG charts, and live Jupiter routing.</p>
+      </a>
+      <a class="card" href="./report_jup.html">
+        <span class="badge">VERIFIED SAMPLE · 7/7 ARMS</span>
+        <h2>Jupiter (JUP) Memo →</h2>
+        <p>Full DefiLlama-style memo with clickable [F01]–[F29] audit citations, 30-day charts, and $1,000 Jupiter quote gap.</p>
+      </a>
+      <a class="card" href="./report_claudia.html">
+        <span class="badge">AUTONOMOUS SCOUT PICK</span>
+        <h2>Claudia (CLAUDIA) Memo →</h2>
+        <p>Discovered autonomously via CoinGecko Megafilter, audited across SPL Token-2022 RPC + Jupiter Metis routing.</p>
+      </a>
+    </div>
+    <footer>
+      Data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> ·
+      Source code on <a href="https://github.com/h30h30/dana" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
