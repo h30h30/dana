@@ -9,7 +9,7 @@
 
 - **Live Interactive Feed & Versioned Archive (HTML + SVG charts):** https://h30h30.github.io/dana/ *(auto-refreshed every 12h via GitHub Actions)*
 - **Live 24/7 Telegram Agent:** [@Dana_aiagent_bot](https://t.me/Dana_aiagent_bot) *(hosted on Render → try `/start`, `/audit SOL`, or `/scout` with zero install)*
-- **3-minute demo video:** `TBD — link before submission`
+- **Demo video (1m 58s):** [Watch on Google Drive](https://drive.google.com/file/d/1toXKAYm2ggjM2k39dVjfXSC4eDRdKFra/view)
 
 ---
 
