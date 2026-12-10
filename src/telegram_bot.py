@@ -1,4 +1,5 @@
-﻿from __future__ import annotations
+from __future__ import annotations
+import os
 
 import html
 import re
@@ -201,6 +202,8 @@ class DanaTelegramBot:
         self.tasks = TaskManager()
         self.offset = 0
         self.alerted_mints: set[str] = set()
+        self.last_user_req: dict[str, float] = {}
+        self.user_cooldown_sec: int = int(os.getenv("BOT_USER_COOLDOWN_SEC", "20"))
 
     def setup_bot_profile(self) -> None:
         """Automatically configures Telegram /menu commands, bio, and pre-start description."""
@@ -313,6 +316,20 @@ class DanaTelegramBot:
         use_llm: bool = True,
         header_note: str | None = None,
     ) -> dict[str, Any] | None:
+        if header_note is None and self.user_cooldown_sec > 0:
+            now_t = time.monotonic()
+            key = str(chat_id)
+            elapsed = now_t - self.last_user_req.get(key, 0.0)
+            if elapsed < self.user_cooldown_sec:
+                wait_s = max(1, int(self.user_cooldown_sec - elapsed))
+                self.send_message(
+                    chat_id,
+                    f"⏳ Cooldown active to protect shared API quota. Please wait <b>{wait_s}s</b> and try again.\n"
+                    f"<i>Data powered by CoinGecko API</i>",
+                )
+                return None
+            self.last_user_req[key] = now_t
+
         client = CoinGeckoClient()
         try:
             res = resolve_token_input(token_query, client)
@@ -325,6 +342,26 @@ class DanaTelegramBot:
             self.send_message(chat_id, f"{prefix}🐙 Dana is auditing <b>{_esc(label)}</b> (<code>{_esc(mint)}</code>) across all arms + Solana RPC + Jupiter...")
             ledger = DanaCollector(client).collect(mint)
             ledger["risk_card"] = evaluate_risk(ledger)
+        except Exception as exc:
+            err_low = str(exc).lower()
+            if any(k in err_low for k in ("401", "403", "429", "unauthorized", "api key", "rate limit", "expired")):
+                self.send_message(
+                    chat_id,
+                    "⚠️ <b>Live API demo key is rate-limited or expired.</b>\n\n"
+                    "You can inspect verified Solana memos &amp; interactive charts anytime at:\n"
+                    "🌐 https://h30h30.github.io/dana/\n\n"
+                    "Or verify Dana offline with zero keys:\n"
+                    "<code>python main.py report --dry-run --demo-hallucination --open</code>\n\n"
+                    "<i>Data powered by CoinGecko API</i>",
+                )
+            else:
+                self.send_message(
+                    chat_id,
+                    f"⚠️ Temporary error auditing <b>{_esc(token_query)}</b>: <code>{_esc(str(exc)[:180])}</code>\n"
+                    f"Live archive: https://h30h30.github.io/dana/\n"
+                    f"<i>Data powered by CoinGecko API</i>",
+                )
+            return None
         finally:
             client.close()
 

@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/dana_mascot.jpeg" alt="Dana Octopus Mascot" width="92" />
 </p>
 
@@ -7,7 +7,8 @@
 > **TL;DR:** Dana (*Persian for "wise"*) is an autonomous Solana due-diligence, pool-scouting, and advisory pre-trade guard agent built from scratch during the CoinGecko API Hackathon (Dec 2026). Every number in a Dana memo is verified by code against its raw JSON fact ledger (`[Fxx]`/`[Ixx]`/`[Nxx]`/`[RISK]`) before publication—catching LLM hallucinations automatically—while checking Solana RPC mint/freeze authorities and live Jupiter swap quotes.  
 > **Try in 30 seconds (zero API keys):** `python main.py report --dry-run --no-llm --open`
 
-- **Live interactive sample memos (HTML + inline SVG charts):** `https://h30h30.github.io/dana/`
+- **Live Interactive Feed & Versioned Archive (HTML + SVG charts):** https://h30h30.github.io/dana/ *(auto-refreshed every 12h via GitHub Actions)*
+- **Live 24/7 Telegram Agent:** [@Dana_aiagent_bot](https://t.me/Dana_aiagent_bot) *(hosted on Render → try `/start`, `/audit SOL`, or `/scout` with zero install)*
 - **3-minute demo video:** `TBD — link before submission`
 
 ---
@@ -59,7 +60,7 @@ Beyond Solana on-chain market feeds, Dana queries Solana Mainnet directly (`src/
 
 ### 1. Install
 ```bash
-git clone [https://github.com/h30h30/dana.git](https://github.com/h30h30/dana.git)
+git clone https://github.com/h30h30/dana.git
 cd dana
 python -m venv .venv
 # Windows PowerShell:
@@ -115,16 +116,14 @@ python main.py bot --auto-scout-min 60
 
 ---
 
----
-
 ## Agent-to-Agent MCP Server (`mcp_server.py`)
 
 Dana also runs as a zero-dependency **Model Context Protocol (MCP)** stdio server so other AI agents (Claude Code, Claude Desktop, Cursor, or trading bots) can call Dana before executing Solana swaps:
 
-- `dana_pre_trade_guard(token, amount_usdc)` ? Returns `ALLOW` / `CAUTION` / `BLOCK`, RPC mint/freeze status, Jupiter quote price impact vs. unexplained gap.
-- `dana_audit_token(token, use_llm)` ? Runs all arms + Numeric Verifier and saves Markdown/HTML artifacts.
-- `dana_why_moved(token)` ? Grounded "Why did it move?" brief using CoinGecko Insights & News.
-- `dana_scout_solana(sort, min_liquidity_usd)` ? Autonomous Solana Megafilter candidate discovery.
+- `dana_pre_trade_guard(token, amount_usdc)` → Returns `ALLOW` / `CAUTION` / `BLOCK`, RPC mint/freeze status, Jupiter quote price impact vs. unexplained gap.
+- `dana_audit_token(token, use_llm)` → Runs all arms + Numeric Verifier and saves Markdown/HTML artifacts.
+- `dana_why_moved(token)` → Grounded "Why did it move?" brief using CoinGecko Insights & News.
+- `dana_scout_solana(sort, min_liquidity_usd)` → Autonomous Solana Megafilter candidate discovery.
 
 **Zero-key MCP protocol self-test:**
 ```bash
@@ -142,47 +141,71 @@ claude mcp add dana -- python /path/to/dana/mcp_server.py
 
 Inside the Telegram agent (`python main.py bot`), users can assign persistent SQLite-backed tasks (`tasks.sqlite`) via commands or plain English:
 
-- `/schedule 09:00 SOL` or `every day at 09:00 audit SOL` ? Daily scheduled memo.
-- `/schedule 20:00 scout` ? Daily autonomous Solana ecosystem Megafilter scan & audit.
-- `/schedule 60m JUP` ? Recurring interval audit.
-- `/watch BONK 10%` or `watch WIF 15%` ? Silent conditional monitor; triggers only when 24h move >= threshold or Pre-Trade Guard escalates to `BLOCK`.
+- `/schedule 09:00 SOL` or `every day at 09:00 audit SOL` → Daily scheduled memo.
+- `/schedule 20:00 scout` → Daily autonomous Solana ecosystem Megafilter scan & audit.
+- `/schedule 60m JUP` → Recurring interval audit.
+- `/watch BONK 10%` or `watch WIF 15%` → Silent conditional monitor; triggers only when 24h move >= threshold or Pre-Trade Guard escalates to `BLOCK`.
 - `/tasks`, `/run <id>` (trigger immediately for testing/demos), `/cancel <id>`.
 
 ## Architecture & Project Structure
 
 ```text
 dana/
-├── main.py                     # CLI entrypoint (collect, report, why, scout, bot)
-├── config/risk_rules.yaml      # Transparent deterministic risk & guard thresholds
-├── fixtures/                   # Saved Solana ledger fixture for zero-key --dry-run
-├── examples/                   # Sample verified Markdown memos (including LLM-verified runs)
-├── docs/                       # Static interactive HTML demos for GitHub Pages
-├── assets/                     # Dana octopus mascot SVG & screenshots
+├── main.py                                  # CLI entrypoint (collect, report, why, scout, bot)
+├── mcp_server.py                            # Zero-dependency JSON-RPC 2.0 MCP server (agent-to-agent tools)
+├── cloud_bot.py                             # 24/7 cloud launcher (Telegram long polling + HTTP /health server)
+├── Dockerfile                               # Container image for cloud deployment
+├── render.yaml                              # One-click Render.com blueprint
+├── config/risk_rules.yaml                   # Transparent deterministic risk & guard thresholds
+├── scripts/publish_site.py                  # Autonomous live showcase & versioned archive publisher
+├── .github/workflows/autonomous_publish.yml # Scheduled 12h GitHub Actions refresh + Megafilter scout
+├── fixtures/                                # Saved Solana ledger fixture for zero-key --dry-run
+├── examples/                                # Sample verified Markdown memos (including LLM-verified runs)
+├── docs/                                    # Interactive HTML feed, SVG charts & versioned archive (GitHub Pages)
+├── assets/                                  # Dana octopus mascot (.jpeg / .svg) & product screenshots
 └── src/
-    ├── cg_client.py            # CoinGecko Pro client (SQLite cache + 25 RPM throttle)
-    ├── resolver.py             # Ticker/mint resolver, Native SOL/WSOL mapping, fuzzy suggestions
-    ├── collector.py            # Multi-arm data collector, pool anomaly filter, fact ledger builder
-    ├── solana_arm.py           # Direct Solana Mainnet RPC + live Jupiter Swap V2 quote guard
-    ├── risk_engine.py          # Deterministic rule-based scoring & ALLOW/CAUTION/BLOCK guard
-    ├── scout.py                # Autonomous Solana Megafilter pool discovery
-    ├── writer.py               # Multi-provider LLM writer with failover & repair loop
-    ├── verifier.py             # Strict Numeric Verifier + structural completeness guard
-    ├── renderer.py             # DefiLlama-style Markdown renderer + deterministic fallback
-    ├── web_renderer.py         # Standalone HTML report with Dana mascot & inline SVG charts
-    └── telegram_bot.py         # Interactive & scheduled autonomous Telegram agent
+    ├── cg_client.py                         # CoinGecko Pro client (SQLite cache + 25 RPM throttle)
+    ├── resolver.py                          # Ticker/mint resolver, Native SOL/WSOL mapping, fuzzy suggestions
+    ├── collector.py                         # Multi-arm data collector, pool anomaly filter, fact ledger builder
+    ├── solana_arm.py                        # Direct Solana Mainnet RPC + live Jupiter Swap V2 quote guard
+    ├── risk_engine.py                       # Deterministic rule-based scoring & ALLOW/CAUTION/BLOCK guard
+    ├── scout.py                             # Autonomous Solana Megafilter pool discovery
+    ├── task_manager.py                      # SQLite persistent scheduled tasks, dedup & conditional watch rules
+    ├── writer.py                            # Multi-provider LLM writer with failover & repair loop
+    ├── verifier.py                          # Strict Numeric Verifier + structural completeness guard
+    ├── renderer.py                          # DefiLlama-style Markdown renderer + deterministic fallback
+    ├── web_renderer.py                      # Standalone HTML report with interactive SVG charts, Pin & Download
+    └── telegram_bot.py                      # Interactive & scheduled autonomous Telegram agent with cooldown guard
 ```
 
 ---
 
 ## Screenshots
 
-### Telegram Agent ? Natural-Language Scheduling, Conditional Watch Rules & Verified Audits
+### Telegram Agent — Natural-Language Scheduling, Conditional Watch Rules & Verified Audits
 
-| Daily Schedule | Silent Watch Rule | Active Tasks | Verified Execution (`21/21`) |
+| Daily Schedule | Silent Watch Rule | Active Tasks | Verified Run (`21/21` numbers verified) |
 | :---: | :---: | :---: | :---: |
 | ![Daily Schedule](assets/daily.jpg) | ![Watch Rule](assets/watch.jpg) | ![Active Tasks](assets/tasks.jpg) | ![Verified Run](assets/run.jpg) |
 
-*(Open the [Live Interactive Demos](https://h30h30.github.io/dana/) to inspect the full HTML memos with 30-day SVG charts and clickable `[Fxx]` audit footnotes.)*
+
+### Numeric Verifier & Interactive Web Showcase
+
+| Numeric Verifier Catching Hallucinated `$999.00M` | Interactive 30-Day SVG Charts & Hover Tooltips |
+| :---: | :---: |
+| ![Numeric Verifier Catching Hallucinated `$999.00M`](assets/verifier_catch.png) | ![Interactive 30-Day SVG Charts & Hover Tooltips](assets/web_charts.png) |
+
+*(Open the [Live Interactive Feed & Archive](https://h30h30.github.io/dana/) to inspect the full HTML memos, interactive SVG charts, version diffs, and clickable `[Fxx]` audit footnotes.)*
+
+---
+
+## Live Deployment & Limits
+
+- **Live Telegram Bot (`@Dana_aiagent_bot`):** Hosted via `cloud_bot.py` + `Dockerfile` on Render's free web tier, exposing a zero-API-cost `/health` endpoint pinged every 10 minutes by an external cron monitor to prevent cold sleeps.
+- **Ephemeral Free-Tier Storage:** Render's free instance uses an ephemeral filesystem—`tasks.sqlite` and `cache.sqlite` reset whenever the container restarts or redeploys, so scheduled tasks/watch rules created on the public demo bot may need to be re-added after a restart. Running Dana locally (`python main.py bot`) or on a host with a persistent volume preserves tasks across restarts.
+- **Shared Quota Protection:** All API keys and tokens live exclusively in Render environment variables and GitHub Actions Secrets (never in git). The public Telegram bot enforces a per-user cooldown (`BOT_USER_COOLDOWN_SEC`, default `20s`) alongside the 25 RPM CoinGecko client throttle.
+- **Hackathon API Key Expiry:** CoinGecko hackathon keys expire after Dec 31, 2026. If the live key expires or hits limits during judging, Dana returns a clear notice pointing directly to the live [GitHub Pages Archive](https://h30h30.github.io/dana/) and offline `--dry-run` mode—both work permanently with zero API keys.
+
 ---
 
 ## Known Limitations & Honesty Notes
