@@ -106,6 +106,68 @@
     .hidden { display:none !important; }
     footer { margin-top:36px; text-align:center; font-size:0.82rem; color:#9CA3AF; }
     footer a { color:#14F195; }
+    .tg-banner {
+      margin: 18px 0 22px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(20, 241, 149, 0.08), rgba(34, 158, 217, 0.11));
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .tg-info { flex: 1 1 380px; min-width: 0; }
+    .tg-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38BDF8;
+      margin-bottom: 5px;
+    }
+    .tg-info h2 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      color: #F9FAFB;
+      line-height: 1.3;
+    }
+    .tg-info p {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+    .tg-cmds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tg-cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: #E2E8F0;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+    .tg-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #229ED9;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(34, 158, 217, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .tg-cta:hover { background: #1B8CC3; transform: translateY(-1px); }
   </style>
 </head>
 <body>
@@ -122,6 +184,24 @@
           <span class="sub-pill">Archived Snapshots: 11</span>
         </div>
       </div>
+    </div>
+
+    <div class="tg-banner">
+      <div class="tg-info">
+        <div class="tg-kicker"><span class="dot"></span>Live 24/7 Telegram Agent</div>
+        <h2>Run On-Demand Audits &amp; Watch Rules with @Dana_aiagent_bot</h2>
+        <p>Audit any Solana ticker or mint live, scout trending pools, or set plain-English schedules and silent price/risk alerts&mdash;no setup required.</p>
+        <div class="tg-cmds">
+          <span class="tg-cmd">/audit SOL</span>
+          <span class="tg-cmd">/scout</span>
+          <span class="tg-cmd">Every day at 09:00 audit SOL</span>
+          <span class="tg-cmd">Watch BONK 10%</span>
+        </div>
+      </div>
+      <a class="tg-cta" href="https://t.me/Dana_aiagent_bot" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-.9-.6-1.6-1.5-1.3L2.8 10.1c-1 .4-.9 1.8.1 2.1l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.4c.8.6 1.9.1 2.1-.9L21.9 4.6zM9.2 13.4l8.8-5.6-6.9 6.7-.3 2.8-1.1-3.4-3.3-1 2.8.5z"/></svg>
+        Open @Dana_aiagent_bot &nearr;
+      </a>
     </div>
 
     <div class="tabs">
@@ -183,7 +263,7 @@
     <footer>
       Data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> ·
       Autonomous 12h updates via GitHub Actions ·
-      Source, Telegram Bot &amp; MCP Server on <a href="https://github.com/h30h30/dana" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/Dana_aiagent_bot" target="_blank" rel="noopener">Live Telegram Agent</a> &middot; Source &amp; MCP Server on <a href="https://github.com/h30h30/dana" target="_blank" rel="noopener">GitHub</a>
     </footer>
   </div>
 
