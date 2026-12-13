@@ -51,12 +51,12 @@ BOT_DESCRIPTION = (
 
 QUICK_KEYBOARD = {
     "keyboard": [
-        [{"text": "🔎 Audit SOL"}, {"text": "🪐 Audit JUP"}, {"text": "📡 Scout Pools"}],
+        [{"text": "🔎 Audit Token"}, {"text": "📡 Scout Pools"}],
         [{"text": "📋 My Tasks"}, {"text": "❓ Help & Guide"}],
     ],
     "resize_keyboard": True,
     "is_persistent": True,
-    "input_field_placeholder": "Type a ticker (SOL, BONK), mint, or 'watch WIF 10%'...",
+    "input_field_placeholder": "Type any ticker (MEW, SOL), mint, or 'watch BONK 10%'...",
 }
 
 
@@ -606,15 +606,38 @@ class DanaTelegramBot:
     def handle_text(self, chat_id: str | int, text: str, use_llm: bool = True) -> None:
         t = text.strip()
 
-        # Quick-action reply keyboard button mappings
-        quick_map = {
-            "🔎 Audit SOL": "/audit SOL",
-            "🪐 Audit JUP": "/audit JUP",
-            "📡 Scout Pools": "/scout",
-            "📋 My Tasks": "/tasks",
-            "❓ Help & Guide": "/help",
-        }
-        t = quick_map.get(t, t)
+        # Normalize quick-action buttons & natural commands
+        t_clean = re.sub(r"^[^\w/$]+", "", t).strip()
+        t_low = t_clean.lower()
+
+        if t_low in ("audit token", "audit", "check", "scan", "analyze", "analyse"):
+            self.send_message(
+                chat_id,
+                "🔎 <b>Audit Any Solana Token</b>\n\n"
+                "Send any Solana ticker or SPL mint address (with or without <code>/audit</code>):\n"
+                "• Ticker: <code>MEW</code>, <code>PIPPIN</code>, <code>BONK</code>, <code>SOL</code>\n"
+                "• Natural: <code>Audit MEW</code> or <code>/audit JUP</code>\n"
+                "• Mint: <code>MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5</code>",
+                reply_markup=QUICK_KEYBOARD,
+            )
+            return
+
+        m_slash = re.match(r"^/([A-Za-z]+)(?:@[A-Za-z0-9_]+)?(.*)$", t)
+        if m_slash:
+            t = f"/{m_slash.group(1).lower()}{m_slash.group(2)}"
+        else:
+            m_audit = re.fullmatch(r"(?:audit|check|scan|analyze|analyse)\s+(\$?[A-Za-z0-9._-]{2,48})", t_clean, re.I)
+            m_why = re.fullmatch(r"why(?:\s+did)?\s+([^\s?]+)(?:\s+move)?\??", t_clean, re.I)
+            if m_audit:
+                t = f"/audit {m_audit.group(1).strip()}"
+            elif m_why:
+                t = f"/why {m_why.group(1).strip()}"
+            elif t_low in ("scout", "scout pools"):
+                t = "/scout"
+            elif t_low in ("tasks", "my tasks"):
+                t = "/tasks"
+            elif t_low in ("help", "guide", "help & guide"):
+                t = "/help"
 
         if t.startswith("/start"):
             self._send_welcome(chat_id)
@@ -717,7 +740,7 @@ class DanaTelegramBot:
 
         self.send_message(
             chat_id,
-            "Send any Solana ticker (<code>SOL</code>, <code>JUP</code>), a mint address, or tap <b>❓ Help &amp; Guide</b>.",
+            "Send any Solana ticker (<code>MEW</code>, <code>SOL</code>, <code>BONK</code>), a mint address, <code>Audit &lt;token&gt;</code>, or tap <b>❓ Help &amp; Guide</b>.",
             reply_markup=QUICK_KEYBOARD,
         )
 
