@@ -26,8 +26,8 @@ QUERY_TOKEN_RE = re.compile(r"^\$?[A-Za-z0-9]{2,44}$")
 BOT_COMMANDS = [
     {"command": "start", "description": "Welcome screen & quick-action menu"},
     {"command": "help", "description": "Full guide & plain-English examples"},
-    {"command": "audit", "description": "Full grounded audit (e.g. /audit SOL or /audit JUP)"},
-    {"command": "why", "description": "Why did a token move? (e.g. /why SOL)"},
+    {"command": "audit", "description": "Audit any Solana token (e.g. /audit SOL, MEW, ...)"},
+    {"command": "why", "description": "Why did a token move? (e.g. /why SOL, MEW, ...)"},
     {"command": "scout", "description": "Scan trending Solana pools via CoinGecko Megafilter"},
     {"command": "schedule", "description": "Recurring report (e.g. /schedule 09:00 SOL)"},
     {"command": "watch", "description": "Conditional alert (e.g. /watch BONK 10%)"},
@@ -56,7 +56,7 @@ QUICK_KEYBOARD = {
     ],
     "resize_keyboard": True,
     "is_persistent": True,
-    "input_field_placeholder": "Type any ticker (MEW, SOL), mint, or 'watch BONK 10%'...",
+    "input_field_placeholder": "Any Solana ticker (SOL, MEW, ...), mint, or 'watch ...'",
 }
 
 
@@ -265,7 +265,7 @@ class DanaTelegramBot:
             "I audit Solana tokens using <b>CoinGecko Pro Onchain API</b>, direct <b>Solana Mainnet RPC</b> "
             "(mint/freeze checks), and live <b>Jupiter Swap quotes</b>—and verify every number against raw JSON facts.\n\n"
             "<b>Quick Start:</b>\n"
-            "• Just type any ticker (<code>SOL</code>, <code>JUP</code>, <code>BONK</code>) or paste a Solana mint address.\n"
+            "• Just type any Solana ticker (<code>SOL</code>, <code>BONK</code>, ...) or paste any SPL mint address.\n"
             "• Tap a quick button below, or open the <b>Menu</b> button for all commands.\n"
             "• Give me autonomous tasks in plain English:\n"
             "  ↳ <code>Every day at 09:00 audit SOL</code>\n"
@@ -278,9 +278,9 @@ class DanaTelegramBot:
         text = (
             "❓ <b>Dana Command Guide &amp; Examples</b>\n\n"
             "<b>1. Instant Token Research</b>\n"
-            "• <code>SOL</code> or <code>/audit SOL</code> — Dual Native SOL + WSOL memo + 30d SVG charts\n"
-            "• <code>/audit JUP</code> or <code>/audit &lt;mint&gt;</code> — 7-arm audit + Numeric Verifier + Guard\n"
-            "• <code>/why SOL</code> — Why did it move? (24h orderflow + CoinGecko Insights &amp; News)\n"
+            "• <code>SOL</code>, <code>MEW</code>, ... or <code>Audit &lt;token&gt;</code> — Full grounded audit + 30d SVG charts\n"
+            "• <code>/audit &lt;ticker or mint&gt;</code> — Works on any Solana SPL token + Numeric Verifier + Guard\n"
+            "• <code>/why &lt;token&gt;</code> (e.g. <code>/why SOL</code>, <code>/why MEW</code>, ...) — Why did it move?\n"
             "• <code>/scout</code> — Scan trending Solana pools via Megafilter &amp; audit the top pick\n\n"
             "<b>2. Autonomous Scheduled Tasks</b>\n"
             "• <code>/schedule 09:00 SOL</code> — Daily SOL memo at 09:00\n"
@@ -298,11 +298,11 @@ class DanaTelegramBot:
         inline = {
             "inline_keyboard": [
                 [
-                    {"text": "🔎 Try Audit SOL", "callback_data": "cmd:audit:SOL"},
+                    {"text": "🔎 Sample Audit (SOL)", "callback_data": "cmd:audit:SOL"},
                     {"text": "📡 Try Scout Pools", "callback_data": "cmd:scout"},
                 ],
                 [
-                    {"text": "❓ Why Did JUP Move?", "callback_data": "cmd:why:JUP"},
+                    {"text": "❓ Sample Why (JUP)", "callback_data": "cmd:why:JUP"},
                     {"text": "📋 View My Tasks", "callback_data": "cmd:tasks"},
                 ],
             ]
@@ -339,7 +339,19 @@ class DanaTelegramBot:
             mint = res["mint"]
             label = res.get("symbol") or mint[:8]
             prefix = f"{header_note}\n" if header_note else ""
-            self.send_message(chat_id, f"{prefix}🐙 Dana is auditing <b>{_esc(label)}</b> (<code>{_esc(mint)}</code>) across all arms + Solana RPC + Jupiter...")
+            self.send_message(
+                chat_id,
+                f"{prefix}🐙 Dana is auditing <b>{_esc(label)}</b> (<code>{_esc(mint)}</code>) across CoinGecko, Solana RPC &amp; Jupiter...\n"
+                "<i>⏳ Usually takes ~30–90s (up to ~2 min on a fresh uncached token).</i>",
+            )
+            try:
+                self.http.post(
+                    f"{self.base_url}/sendChatAction",
+                    json={"chat_id": chat_id, "action": "typing"},
+                    timeout=5.0,
+                )
+            except Exception:
+                pass
             ledger = DanaCollector(client).collect(mint)
             ledger["risk_card"] = evaluate_risk(ledger)
         except Exception as exc:
@@ -615,9 +627,9 @@ class DanaTelegramBot:
                 chat_id,
                 "🔎 <b>Audit Any Solana Token</b>\n\n"
                 "Send any Solana ticker or SPL mint address (with or without <code>/audit</code>):\n"
-                "• Ticker: <code>MEW</code>, <code>PIPPIN</code>, <code>BONK</code>, <code>SOL</code>\n"
-                "• Natural: <code>Audit MEW</code> or <code>/audit JUP</code>\n"
-                "• Mint: <code>MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5</code>",
+                "• Ticker: <code>SOL</code>, <code>MEW</code>, ... (any Solana token)\n"
+                "• Natural: <code>Audit MEW</code>, <code>/audit BONK</code>, ...\n"
+                "• Mint: paste any SPL contract address (e.g. <code>MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5</code>)",
                 reply_markup=QUICK_KEYBOARD,
             )
             return
@@ -720,7 +732,7 @@ class DanaTelegramBot:
         if t.startswith("/audit"):
             parts = t.split(maxsplit=1)
             if len(parts) < 2:
-                self.send_message(chat_id, "Usage: <code>/audit JUP</code>, <code>/audit SOL</code>, or <code>/audit &lt;mint&gt;</code>")
+                self.send_message(chat_id, "Usage: <code>/audit &lt;ticker or mint&gt;</code> (e.g. <code>/audit SOL</code>, <code>/audit MEW</code>, ...)")
                 return
             self._audit_and_send(chat_id, parts[1], use_llm=use_llm)
             return
@@ -740,7 +752,7 @@ class DanaTelegramBot:
 
         self.send_message(
             chat_id,
-            "Send any Solana ticker (<code>MEW</code>, <code>SOL</code>, <code>BONK</code>), a mint address, <code>Audit &lt;token&gt;</code>, or tap <b>❓ Help &amp; Guide</b>.",
+            "Send any Solana ticker (<code>SOL</code>, <code>MEW</code>, ...), any SPL mint address, <code>Audit &lt;token&gt;</code>, or tap <b>❓ Help &amp; Guide</b>.",
             reply_markup=QUICK_KEYBOARD,
         )
 
