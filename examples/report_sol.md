@@ -1,63 +1,69 @@
 # Dana Research Memo: Solana (SOL / WSOL) (SOL) on Solana
 
-> **As of:** `2026-12-14T03:19:34+00:00` | **Mint:** `So11111111111111111111111111111111111111112` | **Arms Active:** `8/8` | **Risk:** `0/100 (LOW)` | **Execution Guard:** `ALLOW`  
-> **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (40/40 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
+> **As of:** `2026-12-15T09:32:18+00:00` | **Mint:** `So11111111111111111111111111111111111111112` | **Arms Active:** `8/8` | **Risk:** `0/100 (LOW)` | **Execution Guard:** `ALLOW`  
+> **Writer:** `deterministic-fallback (verifier-rejected-llm)` | **Grounding Audit:** `DETERMINISTIC GROUNDED TEMPLATE (100% code-generated)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
 > **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-So11111111111111111111111111111111111111112)
 
 ## Bottom line
-Solana (SOL / WSOL) holds a risk score of zero [RISK] with a low [RISK] risk level and an execution guard status of allow [RISK]. Native SOL trades at a global spot price of $57.7000 [F01] with a global market cap of $34.30B [F02] and a fully diluted valuation of $36.88B [F03]. The asset trades at an -80.33% [F06] drawdown from its all-time high. On-chain authority checks show that the mint authority is revoked (null) [F29] and the freeze authority is revoked (null) [F30]. Jupiter routing indicates an executable price of $57.6206 [F31] for a one thousand dollar USDC buy [F31], exhibiting a -0.14% [F32] price gap compared to the CoinGecko spot price with a reported price impact of 0.0001% [F33].
+**Solana (SOL / WSOL) (SOL)** on Solana currently trades at $55.6899 [F07] with $1.68B [F08] in 24h DEX volume across $21.11M [F14] of top-pool liquidity. Dana's deterministic risk engine scores this token **0/100 (LOW) [RISK]** (Execution Guard: **ALLOW**) with 8/8 data arms active. Top 10 untagged wallets hold 59.91% [F21] of supply.
 
 ## Market, Liquidity & Holder Analysis
-Native SOL records a twenty-four-hour global volume across CEX and DEX venues of $1.67B [F04], paired with a circulating supply of 594.38M SOL [F05]. On the WSOL wrapper side, the on-chain spot price is $56.9797 [F07] with a twenty-four-hour DEX volume of $1.67B [F08] and single-sided token reserves across pools totaling $15.66B [F09]. GeckoTerminal awards the asset a score of 89.6/100 [F10] with verified metadata [F11]. Total wrapped token accounts stand at 3,929,824 [F12]. Combined liquidity across the top five pools is $14.61M [F14], anchored by a primary Orca pool holding $14.25M [F15] in liquidity, an age of 227.1 days [F18], a twenty-four-hour price change of +0.24% [F16], and a buy transaction share of 46.9% [F17] derived from twenty-three thousand five hundred thirty-nine buys and twenty-six thousand six-hundred forty-five sells [F17]. The twenty-four-hour volume-to-top-five-liquidity ratio is 114.63x [F19]. The top ten holders command a combined share of 59.45% [F20], matching the share held by the top ten untagged wallets [F21]. Thirty-day price behavior shows a high close of $75.1246 [F22] and a low close of $56.5745 [F23], translating to a drawdown from the thirty-day high of -23.56% [F24]. The peak-to-median daily volume ratio reflecting volume lumpiness is 3.36x [F25].
+- **Market:** WSOL onchain Spot price (USD): **$55.6899** [F07]; WSOL onchain 24h DEX volume (USD): **$1.68B** [F08]; WSOL onchain Single-sided token reserve across pools: **$15.64B** [F09].
+- **Liquidity & Pools:** Top 3 pools combined liquidity: **$21.11M** [F14]; Primary pool liquidity (orca): **$13.83M** [F15]; Primary pool 24h price change: **-2.87%** [F16]; Primary pool 24h buy transaction share: **46.6% (34,181 buys / 39,180 sells)** [F17]; Primary pool age: **228.4 days** [F18]; 24h Volume / Top-5 Liquidity ratio: **79.56x** [F19].
+- **Holders:** Top 10 holders combined share: **59.91%** [F20]; Top 10 untagged wallets share (excluding 0 labeled CEX/LP/vault wallets): **59.91%** [F21].
+- **30-Day Price & Volume Behavior:** 30-day Native SOL high close: **$75.1246** [F22]; 30-day Native SOL low close: **$55.8506** [F23]; Drawdown from 30-day high: **-25.66%** [F24]; Peak-to-median daily volume ratio (lumpiness): **3.43x** [F25].
+- **Solana On-Chain Security & Jupiter Quote:** On-chain token program standard: **SPL Token** [F28]; On-chain mintAuthority status: **Revoked (null)** [F29]; On-chain freezeAuthority status: **Revoked (null)** [F30]; Jupiter executable price for $1,000 USDC buy (metis): **$55.7384** [F31]; Jupiter quote vs CoinGecko spot price gap: **+0.10%** [F32]; Jupiter reported price impact ($1,000 buy): **-0.0004%** [F33].
 
 ## Context & Recent Signals
-Five AI insights [F26] and five news articles [F27] were captured during the period. Major signals highlight that Kyle Samani, Chairman of SOL treasury company Forward, transferred 1.159 million SOL valued at $73.47M to FalconX and Wintermute trading platforms over half a month, subsequently withdrawing $39.1M USDC [I01]. Lookonchain reported that Samani dumped an additional 175,153 SOL worth $10.12M over twenty-five days [N01] and moved 1.159 million SOL to an OTC platform [N02]. In protocol news, Solana-based Hylo suffered a flash loan exploit exploiting a rate gap, prompting the protocol to burn 9.86M hyUSD from its Earn Pool and pause indefinitely [I04], with plans to gradually resume four markets like xBTC while xSOL and eHYUSD remain paused [N05]. Consequently, Loopscale paused two Solana lending vaults, including USDC products exposed to Hylo's Earn Pool [I02]. On the institutional side, Swiss private bank EFG Bank completed its initial live trades of tokenized financial products, including structured notes and money market funds issued by SBI Digital Markets, on the Solana blockchain in collaboration with Fireblocks [I03, I05]. Macro conditions reflect broader market anxiety as Bitcoin, Ethereum, XRP, and Dogecoin edge upward amid extreme fear and heavy whale selling [N03].
+- **CoinGecko AI Insight [I01]:** Solana price drop, SOL drops 5% — On December 15, Solana (SOL) fell below $55 to $54.97, experiencing a 4.71% decrease over 24 hours, according to HTX market data.
+- **CoinGecko AI Insight [I02]:** Lavarage's SOL & USDC Lending Pools Drained; Protocol Pauses Operations — Lavarage's SOL and USDC lending pools were drained by attackers on December 15. The protocol paused operations, is investigating with the Solana Incident Response Network, and promises full compensation.
+- **CoinGecko AI Insight [I03]:** Solana Meme Markets Record Significant Trading Volume — Solana-based meme markets recorded $53.32 million in 24-hour trading volume as of December 15. This contributed to the overall $116 million across major meme markets.
+- **News [N01] (Lookonchain):** SOL falls below $55, with a 4.85% decline in the 24-hour period.
+- **News [N02] (Crypto Briefing):** Lavarage pauses protocol after exploit drains SOL and USDC pools
+- **News [N03] (TechFlow):** Comprehensive Scan of 72 Privacy Projects: Market Cap Down 41%, But True Builders Are Still Entering
 
 ## Risks and Unknowns
-No warning thresholds were breached under the evaluated rules [RISK]. The top-five pool liquidity exceeds the warning threshold of $250,000 with an actual value of $14,610,020 [RISK]. The WSOL holder concentration of 59.45% is exempt as a native SOL wrapper reflecting DEX liquidity vaults rather than L1 distribution [RISK]. The primary pool age of 5,451.3 hours [RISK] easily clears the seventy-two-hour minimum [RISK]. The volume-to-liquidity ratio of 114.63x across all WSOL pools spans thousands of pairs beyond the top five pools [RISK]. The GeckoTerminal score of 89.6 [RISK] sits well above the fifty-point threshold [RISK]. Both mint and freeze authorities are revoked [RISK], and the Jupiter executable price gap of -0.14% stays safely within the 1.5% tolerance [RISK]. Logged unknowns and coverage gaps consist of the following: filtered fifteen anomalous DEX pools with anomalous reserve-to-volume ratios exceeding one hundred million dollars in spoofed TVL or under one thousand dollars in drained liquidity; and top-holders data reflecting Wrapped SOL (WSOL) DEX and protocol custody accounts rather than native L1 SOL validator or wallet supply distribution.
-
-### Logged Unknowns & Coverage Boundaries (System Audit)
-- Filtered 15 anomalous DEX pool(s) with anomalous reserve/volume ratios (>$100M spoofed TVL or <$1k drained liquidity).
+- Filtered 17 anomalous DEX pool(s) with anomalous reserve/volume ratios (>$100M spoofed TVL or <$1k drained liquidity).
 - Top-holders data reflects Wrapped SOL (WSOL) DEX/protocol custody accounts, not native L1 SOL validator/wallet supply distribution.
 
 ## 1. Verified Snapshot (Code-Rendered)
 
 | ID | Arm | Metric | Value | Source Type |
 | :--- | :--- | :--- | :--- | :--- |
-| `[F01]` | native_sol | Native SOL global spot price (USD) | **$57.7000** | Direct API |
-| `[F02]` | native_sol | Native SOL global market cap (USD) | **$34.30B** | Direct API |
-| `[F03]` | native_sol | Native SOL FDV (USD) | **$36.88B** | Direct API |
-| `[F04]` | native_sol | Native SOL 24h global volume (CEX+DEX) | **$1.67B** | Direct API |
-| `[F05]` | native_sol | Native SOL circulating supply | **594.38M SOL** | Direct API |
-| `[F06]` | native_sol | Native SOL drawdown from all-time high | **-80.33%** | Direct API |
-| `[F07]` | market | WSOL onchain Spot price (USD) | **$56.9797** | Direct API |
-| `[F08]` | market | WSOL onchain 24h DEX volume (USD) | **$1.67B** | Direct API |
-| `[F09]` | market | WSOL onchain Single-sided token reserve across pools | **$15.66B** | Direct API |
+| `[F01]` | native_sol | Native SOL global spot price (USD) | **$55.6800** | Direct API |
+| `[F02]` | native_sol | Native SOL global market cap (USD) | **$33.16B** | Direct API |
+| `[F03]` | native_sol | Native SOL FDV (USD) | **$35.60B** | Direct API |
+| `[F04]` | native_sol | Native SOL 24h global volume (CEX+DEX) | **$2.68B** | Direct API |
+| `[F05]` | native_sol | Native SOL circulating supply | **595.54M SOL** | Direct API |
+| `[F06]` | native_sol | Native SOL drawdown from all-time high | **-81.02%** | Direct API |
+| `[F07]` | market | WSOL onchain Spot price (USD) | **$55.6899** | Direct API |
+| `[F08]` | market | WSOL onchain 24h DEX volume (USD) | **$1.68B** | Direct API |
+| `[F09]` | market | WSOL onchain Single-sided token reserve across pools | **$15.64B** | Direct API |
 | `[F10]` | metadata | GeckoTerminal (GT) score | **89.6/100** | Direct API |
 | `[F11]` | metadata | GT verified metadata | **Yes** | Direct API |
-| `[F12]` | metadata | WSOL wrapped token accounts (excludes native SOL wallets) | **3,929,824** | Direct API |
-| `[F13]` | metadata | Top 10 holders share (all wallet types) | **59.45%** | Direct API |
-| `[F14]` | liquidity | Top 5 pools combined liquidity | **$14.61M** | Calculated |
-| `[F15]` | liquidity | Primary pool liquidity (orca) | **$14.25M** | Direct API |
-| `[F16]` | liquidity | Primary pool 24h price change | **+0.24%** | Direct API |
-| `[F17]` | liquidity | Primary pool 24h buy transaction share | **46.9% (23,539 buys / 26,645 sells)** | Calculated |
-| `[F18]` | liquidity | Primary pool age | **227.1 days** | Calculated |
-| `[F19]` | liquidity | 24h Volume / Top-5 Liquidity ratio | **114.63x** | Calculated |
-| `[F20]` | holders | Top 10 holders combined share | **59.45%** | Calculated |
-| `[F21]` | holders | Top 10 untagged wallets share (excluding 0 labeled CEX/LP/vault wallets) | **59.45%** | Calculated |
+| `[F12]` | metadata | WSOL wrapped token accounts (excludes native SOL wallets) | **3,936,860** | Direct API |
+| `[F13]` | metadata | Top 10 holders share (all wallet types) | **59.91%** | Direct API |
+| `[F14]` | liquidity | Top 3 pools combined liquidity | **$21.11M** | Calculated |
+| `[F15]` | liquidity | Primary pool liquidity (orca) | **$13.83M** | Direct API |
+| `[F16]` | liquidity | Primary pool 24h price change | **-2.87%** | Direct API |
+| `[F17]` | liquidity | Primary pool 24h buy transaction share | **46.6% (34,181 buys / 39,180 sells)** | Calculated |
+| `[F18]` | liquidity | Primary pool age | **228.4 days** | Calculated |
+| `[F19]` | liquidity | 24h Volume / Top-5 Liquidity ratio | **79.56x** | Calculated |
+| `[F20]` | holders | Top 10 holders combined share | **59.91%** | Calculated |
+| `[F21]` | holders | Top 10 untagged wallets share (excluding 0 labeled CEX/LP/vault wallets) | **59.91%** | Calculated |
 | `[F22]` | ohlcv | 30-day Native SOL high close | **$75.1246** | Calculated |
-| `[F23]` | ohlcv | 30-day Native SOL low close | **$56.5745** | Calculated |
-| `[F24]` | ohlcv | Drawdown from 30-day high | **-23.56%** | Calculated |
-| `[F25]` | ohlcv | Peak-to-median daily volume ratio (lumpiness) | **3.36x** | Calculated |
+| `[F23]` | ohlcv | 30-day Native SOL low close | **$55.8506** | Calculated |
+| `[F24]` | ohlcv | Drawdown from 30-day high | **-25.66%** | Calculated |
+| `[F25]` | ohlcv | Peak-to-median daily volume ratio (lumpiness) | **3.43x** | Calculated |
 | `[F26]` | context | Matched CoinGecko AI insights | **5** | Direct API |
 | `[F27]` | context | Matched CoinGecko news articles | **5** | Direct API |
 | `[F28]` | solana | On-chain token program standard | **SPL Token** | Direct API |
 | `[F29]` | solana | On-chain mintAuthority status | **Revoked (null)** | Direct API |
 | `[F30]` | solana | On-chain freezeAuthority status | **Revoked (null)** | Direct API |
-| `[F31]` | solana | Jupiter executable price for $1,000 USDC buy (metis) | **$57.6206** | Calculated |
-| `[F32]` | solana | Jupiter quote vs CoinGecko spot price gap | **-0.14%** | Calculated |
-| `[F33]` | solana | Jupiter reported price impact ($1,000 buy) | **0.0001%** | Direct API |
+| `[F31]` | solana | Jupiter executable price for $1,000 USDC buy (metis) | **$55.7384** | Calculated |
+| `[F32]` | solana | Jupiter quote vs CoinGecko spot price gap | **+0.10%** | Calculated |
+| `[F33]` | solana | Jupiter reported price impact ($1,000 buy) | **-0.0004%** | Direct API |
 
 ## 2. Rule-Based Risk Card — 0/100 (LOW) | Guard: ALLOW
 
@@ -65,75 +71,83 @@ Ruleset version: `2.0` (defined transparently in `config/risk_rules.yaml`, zero 
 
 | Rule | Status | Actual | Threshold | Points |
 | :--- | :---: | :--- | :--- | :---: |
-| liquidity_depth | **PASS** | $14,610,020 | >= $250,000 | +0 |
-| holder_concentration_wsol | **PASS** | 59.45% (WSOL pools) | Exempt (Native SOL wrapper) | +0 |
-| young_top_pool | **PASS** | 5451.3h | < 72.0h | +0 |
-| vol_liq_ratio_wsol | **PASS** | 114.63x (all WSOL pools) | Exempt (Native quote asset) | +0 |
+| liquidity_depth | **PASS** | $21,111,480 | >= $250,000 | +0 |
+| holder_concentration_wsol | **PASS** | 59.91% (WSOL pools) | Exempt (Native SOL wrapper) | +0 |
+| young_top_pool | **PASS** | 5481.5h | < 72.0h | +0 |
+| vol_liq_ratio_wsol | **PASS** | 79.56x (all WSOL pools) | Exempt (Native quote asset) | +0 |
 | low_gt_score | **PASS** | 89.6 | < 50.0 | +0 |
 | active_mint_authority | **PASS** | Revoked | Revoked (null) | +0 |
 | active_freeze_authority | **PASS** | Revoked | Revoked (null) | +0 |
-| jupiter_price_gap | **PASS** | -0.14% (impact 0.00%) | <= 1.5% | +0 |
+| jupiter_price_gap | **PASS** | +0.10% (impact -0.00%) | <= 1.5% | +0 |
 
 ## 3. Top Solana Liquidity Pools
 
 | Pool | DEX | Liquidity (USD) | 24h Volume | Created (UTC) |
 | :--- | :--- | :---: | :---: | :--- |
-| SOL / USDC | orca | $14.25M | $44.97M | 2026-05-01 |
-| R.I.P LEE / SOL | pumpswap | $154.69K | $14.55M | 2026-12-14 |
-| USQR / SOL | pumpswap | $21.96K | $10.61M | 2026-12-13 |
-| NBR / SOL | pumpswap | $1.78K | $9.61M | 2026-12-13 |
-| CURSE / SOL | pumpswap | $182.04K | $9.37M | 2026-12-13 |
+| SOL / USDC | orca | $13.83M | $69.95M | 2026-05-01 |
+| SOL / USDC | raydium-clmm | $4.91M | $15.33M | 2026-05-01 |
+| SOL / USDC | meteora | $2.38M | $13.77M | 2026-05-01 |
 
 ## 4. Agent Execution & Verifier Trace
 
 - Draft 1 generated by gemini:gemini-3.5-flash-lite.
-- Verifier PASSED on attempt 1 (40/40 numbers grounded).
+- Verifier FAILED attempt 1 (3 issue(s)):
+-   -> VALUE_MISMATCH: Line 12: claimed '$53.32M', does not match cited source(s): [I01]=context_item, [N01]=context_item, [N05]=context_item.
+-   -> UNGROUNDED_NUMBER: Line 18: number '$100M' has no [Fxx], [Ixx], [Nxx], or [RISK] citation.
+-   -> UNGROUNDED_NUMBER: Line 18: number '$1k' has no [Fxx], [Ixx], [Nxx], or [RISK] citation.
+- Repair warning: gemini:gemini-3.6-flash -> The read operation timed out
+- Repair attempt 2 still had 5 issue(s); activating deterministic fallback:
+-   -> VALUE_MISMATCH: Line 12: claimed '14', does not match cited source(s): [I05]=context_item.
+-   -> VALUE_MISMATCH: Line 15: claimed '2.0', does not match cited source(s): [RISK]=0/100.
+-   -> UNGROUNDED_NUMBER: Line 18: number '17' has no [Fxx], [Ixx], [Nxx], or [RISK] citation.
+-   -> UNGROUNDED_NUMBER: Line 18: number '$100M' has no [Fxx], [Ixx], [Nxx], or [RISK] citation.
+-   -> UNGROUNDED_NUMBER: Line 18: number '$1k' has no [Fxx], [Ixx], [Nxx], or [RISK] citation.
 
 ## Sources & Audit Footnotes
 
-- **[F01]** Native SOL global spot price (USD) = `$57.7000` (raw: `57.7`) — `GET /coins/solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F02]** Native SOL global market cap (USD) = `$34.30B` (raw: `34298877384.0`) — `GET /coins/solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F03]** Native SOL FDV (USD) = `$36.88B` (raw: `36884768414.0`) — `GET /coins/solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F04]** Native SOL 24h global volume (CEX+DEX) = `$1.67B` (raw: `1670680108.0`) — `GET /coins/solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F05]** Native SOL circulating supply = `594.38M SOL` (raw: `594382276.71`) — `GET /coins/solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F06]** Native SOL drawdown from all-time high = `-80.33%` (raw: `-80.33`) — `GET /coins/solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F07]** WSOL onchain Spot price (USD) = `$56.9797` (raw: `56.9796681355`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112` (as of `2026-12-14T03:19:34+00:00`)
-- **[F08]** WSOL onchain 24h DEX volume (USD) = `$1.67B` (raw: `1674795732.6041`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112` (as of `2026-12-14T03:19:34+00:00`)
-- **[F09]** WSOL onchain Single-sided token reserve across pools = `$15.66B` (raw: `15662223898.309278`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112` (as of `2026-12-14T03:19:34+00:00`)
-- **[F10]** GeckoTerminal (GT) score = `89.6/100` (raw: `89.6`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-14T03:19:34+00:00`)
-- **[F11]** GT verified metadata = `Yes` (raw: `True`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-14T03:19:34+00:00`)
-- **[F12]** WSOL wrapped token accounts (excludes native SOL wallets) = `3,929,824` (raw: `3929824`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-14T03:19:34+00:00`)
-- **[F13]** Top 10 holders share (all wallet types) = `59.45%` (raw: `59.4484`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-14T03:19:34+00:00`)
-- **[F14]** Top 5 pools combined liquidity = `$14.61M` (raw: `14610020.13`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` | Formula: `sum(reserve_in_usd of top 5 pools)` (as of `2026-12-14T03:19:34+00:00`)
-- **[F15]** Primary pool liquidity (orca) = `$14.25M` (raw: `14249558.23`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` (as of `2026-12-14T03:19:34+00:00`)
-- **[F16]** Primary pool 24h price change = `+0.24%` (raw: `0.24`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` (as of `2026-12-14T03:19:34+00:00`)
-- **[F17]** Primary pool 24h buy transaction share = `46.9% (23,539 buys / 26,645 sells)` (raw: `46.9`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` | Formula: `buys / (buys + sells) * 100` (as of `2026-12-14T03:19:34+00:00`)
-- **[F18]** Primary pool age = `227.1 days` (raw: `5451.3`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` | Formula: `now_utc - pool_created_at` (as of `2026-12-14T03:19:34+00:00`)
-- **[F19]** 24h Volume / Top-5 Liquidity ratio = `114.63x` (raw: `114.63`) — `Calculated from F14 and 24h volume` | Formula: `volume_24h_usd / top5_liquidity_usd` (as of `2026-12-14T03:19:34+00:00`)
-- **[F20]** Top 10 holders combined share = `59.45%` (raw: `59.45`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders` | Formula: `sum(percentage of ranks 1..10)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F21]** Top 10 untagged wallets share (excluding 0 labeled CEX/LP/vault wallets) = `59.45%` (raw: `59.45`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders` | Formula: `sum(percentage of top 10 wallets without known CEX/LP/vault labels)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F22]** 30-day Native SOL high close = `$75.1246` (raw: `75.12456930553904`) — `GET /coins/solana/market_chart` | Formula: `max(daily_close)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F23]** 30-day Native SOL low close = `$56.5745` (raw: `56.5745236876818`) — `GET /coins/solana/market_chart` | Formula: `min(daily_close)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F24]** Drawdown from 30-day high = `-23.56%` (raw: `-23.56`) — `GET /coins/solana/market_chart` | Formula: `(latest_close - period_high) / period_high * 100` (as of `2026-12-14T03:19:35+00:00`)
-- **[F25]** Peak-to-median daily volume ratio (lumpiness) = `3.36x` (raw: `3.36`) — `GET /coins/solana/market_chart` | Formula: `max(daily_vol) / median(daily_vol)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F26]** Matched CoinGecko AI insights = `5` (raw: `5`) — `GET /insights?coin_id=solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F27]** Matched CoinGecko news articles = `5` (raw: `5`) — `GET /news?coin_id=solana` (as of `2026-12-14T03:19:34+00:00`)
-- **[F28]** On-chain token program standard = `SPL Token` (raw: `SPL Token`) — `Solana RPC getAccountInfo (jsonParsed)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F29]** On-chain mintAuthority status = `Revoked (null)` (raw: `False`) — `Solana RPC getAccountInfo (jsonParsed)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F30]** On-chain freezeAuthority status = `Revoked (null)` (raw: `False`) — `Solana RPC getAccountInfo (jsonParsed)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F31]** Jupiter executable price for $1,000 USDC buy (metis) = `$57.6206` (raw: `57.6206`) — `GET https://api.jup.ag/swap/v2/order` | Formula: `1000_usdc / (outAmount / 10^decimals)` (as of `2026-12-14T03:19:35+00:00`)
-- **[F32]** Jupiter quote vs CoinGecko spot price gap = `-0.14%` (raw: `-0.14`) — `Calculated from F31 and F01` | Formula: `(jupiter_exec_price - cg_spot_price) / cg_spot_price * 100` (as of `2026-12-14T03:19:35+00:00`)
-- **[F33]** Jupiter reported price impact ($1,000 buy) = `0.0001%` (raw: `0.0001`) — `GET https://api.jup.ag/swap/v2/order` (as of `2026-12-14T03:19:35+00:00`)
-- **[I01]** CoinGecko AI Insight: Forward Chairman Transferred 1.159M SOL to Trading Platforms (posted `2026-12-14T01:55:55.772337Z`)
-- **[I02]** CoinGecko AI Insight: Loopscale Pauses Solana Lending Vaults After Hylo Exploit (posted `2026-12-13T21:55:46.475929Z`)
-- **[I03]** CoinGecko AI Insight: EFG Bank Executes First Live Tokenized Product Trades on Solana (posted `2026-12-13T17:55:41.874494Z`)
-- **[I04]** CoinGecko AI Insight: Solana Protocol Hylo Burns 9.86M hyUSD After Flash Loan Exploit (posted `2026-12-13T15:56:01.084645Z`)
-- **[I05]** CoinGecko AI Insight: Swiss Bank EFG Completes First Tokenized Trades on Solana (posted `2026-12-13T08:56:14.904138Z`)
-- **[N01]** News (Lookonchain): Forward Industries Chairman Kyle Samani dumps another 175,153 $SOL ($10.12M) in 25 days — https://lookonchain.com/feeds/85666
-- **[N02]** News (Lookonchain): Kyle Samani recently transferred 1.159 million SOL to an over-the-counter (OTC) platform, and withdrew 39.1 million USDC. — https://lookonchain.com/feeds/85659
-- **[N03]** News (Benzinga): Bitcoin, Ethereum, XRP, Dogecoin Edge Up as ‘Extreme Fear’ Persists: Analyst Highlights $2 Billion BTC Sale by Whales — https://www.benzinga.com/crypto/cryptocurrency/26/12/64106315/bitcoin-ethereum-xrp-dogecoin-crypto-market-recap-6?utm_source=coingecko&utm_campaign=partner_feed&utm_medium=referral
-- **[N04]** News (PANews (EN)): Kyle Samani, Chairman of SOL Treasury Company Forward, Transferred 1.159 Million SOL to FalconX and Wintermute Within Half a Month — https://www.panewslab.com/en/articles/01a2723b-d1cf-7694-8e44-259060b0793e
-- **[N05]** News (PANews (EN)): Hylo: Plans to Gradually Resume Four Markets Including xBTC Soon, xSOL and eHYUSD Still Paused — https://www.panewslab.com/en/articles/01a27227-3660-7697-920f-6779b027e25b
+- **[F01]** Native SOL global spot price (USD) = `$55.6800` (raw: `55.68`) — `GET /coins/solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F02]** Native SOL global market cap (USD) = `$33.16B` (raw: `33161781000.0`) — `GET /coins/solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F03]** Native SOL FDV (USD) = `$35.60B` (raw: `35599226340.0`) — `GET /coins/solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F04]** Native SOL 24h global volume (CEX+DEX) = `$2.68B` (raw: `2675273248.0`) — `GET /coins/solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F05]** Native SOL circulating supply = `595.54M SOL` (raw: `595541595.94`) — `GET /coins/solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F06]** Native SOL drawdown from all-time high = `-81.02%` (raw: `-81.02`) — `GET /coins/solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F07]** WSOL onchain Spot price (USD) = `$55.6899` (raw: `55.6899213294`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112` (as of `2026-12-15T09:32:18+00:00`)
+- **[F08]** WSOL onchain 24h DEX volume (USD) = `$1.68B` (raw: `1679690965.78477`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112` (as of `2026-12-15T09:32:18+00:00`)
+- **[F09]** WSOL onchain Single-sided token reserve across pools = `$15.64B` (raw: `15636847916.853472`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112` (as of `2026-12-15T09:32:18+00:00`)
+- **[F10]** GeckoTerminal (GT) score = `89.6/100` (raw: `89.6`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-15T09:32:19+00:00`)
+- **[F11]** GT verified metadata = `Yes` (raw: `True`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-15T09:32:19+00:00`)
+- **[F12]** WSOL wrapped token accounts (excludes native SOL wallets) = `3,936,860` (raw: `3936860`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-15T09:32:19+00:00`)
+- **[F13]** Top 10 holders share (all wallet types) = `59.91%` (raw: `59.9122`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info` (as of `2026-12-15T09:32:19+00:00`)
+- **[F14]** Top 3 pools combined liquidity = `$21.11M` (raw: `21111480.32`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` | Formula: `sum(reserve_in_usd of top 3 pools)` (as of `2026-12-15T09:32:19+00:00`)
+- **[F15]** Primary pool liquidity (orca) = `$13.83M` (raw: `13828830.59`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` (as of `2026-12-15T09:32:19+00:00`)
+- **[F16]** Primary pool 24h price change = `-2.87%` (raw: `-2.87`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` (as of `2026-12-15T09:32:19+00:00`)
+- **[F17]** Primary pool 24h buy transaction share = `46.6% (34,181 buys / 39,180 sells)` (raw: `46.6`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` | Formula: `buys / (buys + sells) * 100` (as of `2026-12-15T09:32:19+00:00`)
+- **[F18]** Primary pool age = `228.4 days` (raw: `5481.5`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools` | Formula: `now_utc - pool_created_at` (as of `2026-12-15T09:32:19+00:00`)
+- **[F19]** 24h Volume / Top-5 Liquidity ratio = `79.56x` (raw: `79.56`) — `Calculated from F14 and 24h volume` | Formula: `volume_24h_usd / top5_liquidity_usd` (as of `2026-12-15T09:32:18+00:00`)
+- **[F20]** Top 10 holders combined share = `59.91%` (raw: `59.91`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders` | Formula: `sum(percentage of ranks 1..10)` (as of `2026-12-15T09:32:19+00:00`)
+- **[F21]** Top 10 untagged wallets share (excluding 0 labeled CEX/LP/vault wallets) = `59.91%` (raw: `59.91`) — `GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders` | Formula: `sum(percentage of top 10 wallets without known CEX/LP/vault labels)` (as of `2026-12-15T09:32:19+00:00`)
+- **[F22]** 30-day Native SOL high close = `$75.1246` (raw: `75.12456930553904`) — `GET /coins/solana/market_chart` | Formula: `max(daily_close)` (as of `2026-12-15T09:32:19+00:00`)
+- **[F23]** 30-day Native SOL low close = `$55.8506` (raw: `55.850606232505456`) — `GET /coins/solana/market_chart` | Formula: `min(daily_close)` (as of `2026-12-15T09:32:19+00:00`)
+- **[F24]** Drawdown from 30-day high = `-25.66%` (raw: `-25.66`) — `GET /coins/solana/market_chart` | Formula: `(latest_close - period_high) / period_high * 100` (as of `2026-12-15T09:32:19+00:00`)
+- **[F25]** Peak-to-median daily volume ratio (lumpiness) = `3.43x` (raw: `3.43`) — `GET /coins/solana/market_chart` | Formula: `max(daily_vol) / median(daily_vol)` (as of `2026-12-15T09:32:19+00:00`)
+- **[F26]** Matched CoinGecko AI insights = `5` (raw: `5`) — `GET /insights?coin_id=solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F27]** Matched CoinGecko news articles = `5` (raw: `5`) — `GET /news?coin_id=solana` (as of `2026-12-15T09:32:18+00:00`)
+- **[F28]** On-chain token program standard = `SPL Token` (raw: `SPL Token`) — `Solana RPC getAccountInfo (jsonParsed)` (as of `2026-12-15T09:32:20+00:00`)
+- **[F29]** On-chain mintAuthority status = `Revoked (null)` (raw: `False`) — `Solana RPC getAccountInfo (jsonParsed)` (as of `2026-12-15T09:32:20+00:00`)
+- **[F30]** On-chain freezeAuthority status = `Revoked (null)` (raw: `False`) — `Solana RPC getAccountInfo (jsonParsed)` (as of `2026-12-15T09:32:20+00:00`)
+- **[F31]** Jupiter executable price for $1,000 USDC buy (metis) = `$55.7384` (raw: `55.738401`) — `GET https://api.jup.ag/swap/v2/order` | Formula: `1000_usdc / (outAmount / 10^decimals)` (as of `2026-12-15T09:32:20+00:00`)
+- **[F32]** Jupiter quote vs CoinGecko spot price gap = `+0.10%` (raw: `0.1`) — `Calculated from F31 and F01` | Formula: `(jupiter_exec_price - cg_spot_price) / cg_spot_price * 100` (as of `2026-12-15T09:32:20+00:00`)
+- **[F33]** Jupiter reported price impact ($1,000 buy) = `-0.0004%` (raw: `-0.0004`) — `GET https://api.jup.ag/swap/v2/order` (as of `2026-12-15T09:32:20+00:00`)
+- **[I01]** CoinGecko AI Insight: Solana price drop, SOL drops 5% (posted `2026-12-15T08:56:01.436966Z`)
+- **[I02]** CoinGecko AI Insight: Lavarage's SOL & USDC Lending Pools Drained; Protocol Pauses Operations (posted `2026-12-15T07:56:23.432029Z`)
+- **[I03]** CoinGecko AI Insight: Solana Meme Markets Record Significant Trading Volume (posted `2026-12-15T02:56:22.581191Z`)
+- **[I04]** CoinGecko AI Insight: Solana Forms Post-Quantum Security Working Group (posted `2026-12-15T01:56:24.433063Z`)
+- **[I05]** CoinGecko AI Insight: Unidentified Whale Moves Large SOL to Coinbase Institutional (posted `2026-12-14T19:56:19.831693Z`)
+- **[N01]** News (Lookonchain): SOL falls below $55, with a 4.85% decline in the 24-hour period. — https://lookonchain.com/feeds/85951
+- **[N02]** News (Crypto Briefing): Lavarage pauses protocol after exploit drains SOL and USDC pools — https://cryptobriefing.com/lavarage-pauses-protocol-after-exploit/
+- **[N03]** News (TechFlow): Comprehensive Scan of 72 Privacy Projects: Market Cap Down 41%, But True Builders Are Still Entering — https://www.techflowpost.com/en-US/article/36208/a1-research-72-41
+- **[N04]** News (PANews (EN)): Researchers analyze over 10 billion digital signatures, recovering 410,000 private keys tied to about $6.6 million in assets — https://www.panewslab.com/en/articles/01a278ce-0268-7535-b0da-6bfa3396a6e6
+- **[N05]** News (TechFlow): SOL broke below $55, down 4.71% over the past 24 hours. — https://www.techflowpost.com/en-US/newsletter/149831/sol-55-24-4-71
 
 ---
 *Data powered by [CoinGecko API](https://www.coingecko.com/en/api). On-chain security verified via Solana Mainnet RPC; live swap quotes via Jupiter. Not financial advice; DYOR.*
