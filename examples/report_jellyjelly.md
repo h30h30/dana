@@ -3,7 +3,7 @@
 > **As of:** `2026-12-17T17:40:47+00:00` | **Mint:** `FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump` | **Arms Active:** `7/7` | **Risk:** `25/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `deterministic-fallback (verifier-rejected-llm)` | **Grounding Audit:** `DETERMINISTIC GROUNDED TEMPLATE (100% code-generated)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump)
 
 ## Bottom line
 **jelly-my-jelly (jellyjelly)** on Solana currently trades at $0.071164 [F01] with $3.10M [F04] in 24h DEX volume across $4.37M [F10] of top-pool liquidity. Dana's deterministic risk engine scores this token **25/100 (LOW) [RISK]** (Execution Guard: **ALLOW**) with 7/7 data arms active. Top 10 untagged wallets hold 87.94% [F17] of supply.

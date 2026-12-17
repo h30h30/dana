@@ -3,7 +3,7 @@
 > **As of:** `2026-12-17T17:40:36+00:00` | **Mint:** `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | **Arms Active:** `7/7` | **Risk:** `25/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (9/9 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
 
 ## Bottom line
 Jupiter (JUP) [meta] trades at a spot price of $0.201624 [F01] with a verified market cap of $669.27M [F03] and a fully diluted valuation of $1.38B [F02]. The asset earns an overall risk score of twenty-five [RISK] out of one hundred [RISK] and an execution guard status of ALLOW [RISK], backed by a low-risk profile with revoked mint [F25] and freeze authorities [F26]. However, heavy holder concentration warrants close supervision.

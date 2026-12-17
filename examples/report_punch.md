@@ -3,7 +3,7 @@
 > **As of:** `2026-12-15T09:34:43+00:00` | **Mint:** `NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump` | **Arms Active:** `7/7` | **Risk:** `10/100 (LOW)` | **Execution Guard:** `CAUTION`  
 > **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (14/14 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: CAUTION** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump)
+> **PRE-TRADE GUARD: CAUTION** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump)
 
 ## Bottom line
 The token Punch (symbol Punch) is trading at $0.001261 [F01] with a verified market cap of $1.26M [F03] and a fully diluted valuation of $1.26M [F02]. Overall risk is rated as low with a score of ten [RISK] out of one hundred, featuring an execution guard of caution due to a Jupiter quote gap of plus two point zero six percent [RISK] exceeding the one point five percent threshold.

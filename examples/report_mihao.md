@@ -3,7 +3,7 @@
 > **As of:** `2026-12-09T16:18:51+00:00` | **Mint:** `4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump` | **Arms Active:** `7/7` | **Risk:** `0/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `deterministic-fallback (verifier-rejected-llm)` | **Grounding Audit:** `DETERMINISTIC GROUNDED TEMPLATE (100% code-generated)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump)
 
 ## Bottom line
 **ni hao cat (mihao)** on Solana currently trades at $0.002787 [F01] with $747.39K [F04] in 24h DEX volume across $468.60K [F10] of top-pool liquidity. Dana's deterministic risk engine scores this token **0/100 (LOW) [RISK]** (Execution Guard: **ALLOW**) with 7/7 data arms active. Top 10 untagged wallets hold 25.64% [F17] of supply.

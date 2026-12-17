@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from datetime import datetime, timezone
 from statistics import median
@@ -63,7 +63,7 @@ class DanaCollector:
         context_items: dict[str, list[dict[str, Any]]] = {"insights": [], "news": []}
         top_pools_summary: list[dict[str, Any]] = []
         ohlcv_series: list[dict[str, Any]] = []
-        solana_execution: dict[str, Any] = {"swap_url": f"https://jup.ag/swap/USDC-{token_address}"}
+        solana_execution: dict[str, Any] = {"swap_url": f"https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy={token_address}"}
         native_sol_note: str | None = None
 
         def add_fact(

@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import os
 from datetime import datetime, timezone
@@ -121,7 +121,7 @@ def fetch_jupiter_swap_quote(
                 "router": data.get("router") or "metis",
                 "fee_bps": data.get("feeBps"),
                 "price_impact_pct": price_impact_pct,
-                "swap_url": f"https://jup.ag/swap/USDC-{output_mint}",
+                "swap_url": f"https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy={output_mint}",
             }
         except Exception as exc:
             last_err = f"{label} -> {exc}"

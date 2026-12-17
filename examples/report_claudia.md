@@ -3,7 +3,7 @@
 > **As of:** `2026-12-10T13:08:04+00:00` | **Mint:** `2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM` | **Arms Active:** `7/7` | **Risk:** `0/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (17/17 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM)
 
 ## Bottom line
 Claudia (CLAUDIA) [N01] trades at a spot price of $0.012451 [F01] with a fully diluted valuation and verified market cap of $11.78M [F02] [F03]. The asset carries a risk score of zero [RISK] and a LOW [RISK] risk level with an ALLOW [RISK] execution guard, backed by a GeckoTerminal score of 93.2 out of one hundred [F06] and verified metadata [F07]. No coverage gaps were logged [unknowns].

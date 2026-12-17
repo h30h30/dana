@@ -3,7 +3,7 @@
 > **As of:** `2026-12-17T17:40:43+00:00` | **Mint:** `5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump` | **Arms Active:** `7/7` | **Risk:** `25/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (22/22 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump)
 
 ## Bottom line
 AgenC (AgenC) trades at a spot price of $0.002956 [F01] with a fully diluted valuation and verified market cap of $2.95M [F02, F03]. The asset carries a risk score of 25/100 [RISK] with an execution guard status of ALLOW [RISK], reflecting a low overall risk rating. While on-chain mint and freeze authorities are revoked [F25, F26] and top-5 pool liquidity is healthy at $503.46K [F10], concentration remains elevated with the top ten holders controlling 58.72% [F09] of the supply, triggering a concentration warning [RISK].

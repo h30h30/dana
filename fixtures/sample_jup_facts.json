@@ -42,7 +42,7 @@
     "jupiter_price_gap_pct": -0.21
   },
   "solana_execution": {
-    "swap_url": "https://jup.ag/swap/USDC-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "swap_url": "https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
     "rpc_standard": "SPL Token",
     "mint_authority_active": false,
     "freeze_authority_active": false,

@@ -3,7 +3,7 @@
 > **As of:** `2026-12-17T04:45:45+00:00` | **Mint:** `9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump` | **Arms Active:** `7/7` | **Risk:** `15/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (33/33 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump)
 
 ## Bottom line
 DogWifJob (JOB) [meta] trades at a spot price of $0.002537 [F01] with a verified market cap of $2.47M [F03] and a fully diluted valuation (FDV) of $2.47M [F02]. The asset receives an overall risk score of 15/100 [RISK] (LOW level [RISK]) with an execution guard status of ALLOW [RISK]. The only triggered rule is a low liquidity warning [RISK] because combined top-five pool liquidity sits at $190.12K [F10] (below the $250,000 threshold [RISK]). On-chain security properties are favorable as both mint and freeze authorities are revoked [RISK]. No coverage gaps were logged [unknowns] beyond the specified unknown parameters.

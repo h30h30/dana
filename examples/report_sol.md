@@ -3,7 +3,7 @@
 > **As of:** `2026-12-17T17:40:29+00:00` | **Mint:** `So11111111111111111111111111111111111111112` | **Arms Active:** `8/8` | **Risk:** `0/100 (LOW)` | **Execution Guard:** `ALLOW`  
 > **Writer:** `gemini:gemini-3.5-flash-lite` | **Grounding Audit:** `VERIFIED (32/32 numeric claims grounded)` | **Data Attribution:** Powered by [CoinGecko API](https://www.coingecko.com/en/api)
 
-> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap/USDC-So11111111111111111111111111111111111111112)
+> **PRE-TRADE GUARD: ALLOW** — Live Jupiter quote verified on Solana. [Open Swap on Jupiter](https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=So11111111111111111111111111111111111111112)
 
 ## Bottom line
 Solana (SOL / WSOL) [meta] is trading at a global spot price of $58.1900 [F01] with a global market cap of $34.66B [F02] and a fully diluted valuation of $37.21B [F03]. The asset exhibits a risk score of zero [risk_card] out of one hundred, resulting in a LOW risk level [risk_card] and an execution guard status of ALLOW [risk_card]. On-chain security parameters show that both the mintAuthority [F29] and freezeAuthority [F30] are revoked (null) [F29], [F30]. Jupiter executable pricing for a one thousand dollar USDC buy sits at $58.2106 [F31], representing a tight price gap of +0.04% [F32] relative to CoinGecko spot with a negligible price impact of -0.0009% [F33].
